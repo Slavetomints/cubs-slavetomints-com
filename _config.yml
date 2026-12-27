@@ -1,0 +1,4 @@
+title: Home of a Chicago Cubs Fan
+description: A Cubs fan site you walk into. A 3D ballpark, a hand-operated scoreboard for any game since 1901, and the rest of the neighborhood.
+url: https://cubs.slavetomints.com
+exclude: [Gemfile, Gemfile.lock, README.md, vendor]

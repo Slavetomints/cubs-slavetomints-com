@@ -1,0 +1,19 @@
+---
+layout: default
+title: Schedule
+description: "The Cubs schedule and results, month by month, on the ivy."
+kind: schedule
+js: schedule
+permalink: /schedule/
+---
+<canvas class="vines" id="ivy" aria-hidden="true"></canvas>
+<div class="on-ivy">
+    <div class="mark" aria-hidden="true"><b id="mark"></b></div>
+    <section class="cal">
+        <div class="months"><button type="button" id="prev" aria-label="Month before">Back</button><h1 id="month">Schedule</h1><button type="button" id="next" aria-label="Month after">Next</button></div>
+        <p id="tally" role="status">Getting the schedule</p>
+        <div class="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <ol id="days"></ol>
+        <form id="jump"><label>Season <input type="number" id="year" min="1901" max="2100" inputmode="numeric"></label><button>Go</button></form>
+    </section>
+</div>

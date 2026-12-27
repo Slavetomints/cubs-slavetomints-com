@@ -1,0 +1,14 @@
+- { date: 1907-10-12, us: 2, them: 0, foe: Tigers, at: Bennett Park, name: The first one, text: "The Cubs win their first World Series, in Detroit." }
+- { date: 1908-10-14, us: 2, them: 0, foe: Tigers, at: Bennett Park, name: Back to back, text: "Same place, same opponent, same result. The next one takes a while." }
+- { date: 1916-04-20, us: 7, them: 6, foe: Reds, at: Weeghman Park, name: Moving in, text: "The Cubs play their first game at Clark and Addison and need 11 innings to win it." }
+- { date: 1932-10-01, us: 5, them: 7, foe: Yankees, at: Wrigley Field, name: The called shot, text: "Babe Ruth may or may not point to center field. Then he hits it there." }
+- { date: 1938-09-28, us: 6, them: 5, foe: Pirates, at: Wrigley Field, name: The Homer in the Gloamin', text: "Ninth inning, no lights, almost too dark to play. Gabby Hartnett ends it." }
+- { date: 1970-05-12, us: 4, them: 3, foe: Braves, at: Wrigley Field, name: Ernie Banks hits number 500, text: "Mr. Cub gets there at home, and the Cubs win it in 11." }
+- { date: 1979-05-17, us: 22, them: 23, foe: Phillies, at: Wrigley Field, name: 23 to 22, text: "The wind blows out. The Cubs score 22 and lose in ten." }
+- { date: 1984-06-23, us: 12, them: 11, foe: Cardinals, at: Wrigley Field, name: The Sandberg Game, text: "Ryne Sandberg ties it off Bruce Sutter in the ninth, then ties it off him again in the tenth." }
+- { date: 1988-08-09, us: 6, them: 4, foe: Mets, at: Wrigley Field, name: Lights on, text: "The first official night game at Wrigley. The one planned for the night before got rained out." }
+- { date: 1998-05-06, us: 2, them: 0, foe: Astros, at: Wrigley Field, name: Kerry Wood strikes out 20, text: "He is 20 years old and gives up one hit. It is his fifth start." }
+- { date: 2003-10-14, us: 3, them: 8, foe: Marlins, at: Wrigley Field, name: Five outs away, text: "Up 3 to 0 in the eighth with a pennant right there. Then the Marlins score eight." }
+- { date: 2015-08-30, us: 2, them: 0, foe: Dodgers, at: Dodger Stadium, name: Arrieta's no-hitter, text: "Jake Arrieta shuts down Los Angeles on national TV, then does the interviews in pajamas." }
+- { date: 2016-10-22, us: 5, them: 0, foe: Dodgers, at: Wrigley Field, name: The pennant, text: "First trip to the World Series since 1945, clinched at home." }
+- { date: 2016-11-02, us: 8, them: 7, foe: Indians, at: Progressive Field, name: Game 7, text: "Ten innings, one rain delay, 108 years. Fly the W.", big: true }

@@ -1,0 +1,20 @@
+---
+layout: default
+title: Big days
+description: "The best and worst Cubs games, each one ready to put on the scoreboard."
+kind: big-days
+permalink: /big-days/
+---
+<div class="days">
+    <h1>Big days</h1>
+    <p class="intro">Not all of them good. Every one opens on the scoreboard.</p>
+    <ol>{% for d in site.data.days %}{% assign w = false %}{% if d.us > d.them %}{% assign w = true %}{% endif %}
+        <li{% if d.big %} class="big-one"{% endif %}><a href="{{ '/scoreboard/' | relative_url }}?date={{ d.date | date: '%Y-%m-%d' }}">
+            <span class="flag {% if w %}w{% else %}l{% endif %}" aria-label="{% if w %}Win{% else %}Loss{% endif %}">{% if w %}W{% else %}L{% endif %}</span>
+            <span class="what"><time datetime="{{ d.date | date: '%Y-%m-%d' }}">{{ d.date | date: '%B %-d, %Y' }}</time><strong>{{ d.name }}</strong><span>{{ d.text }}</span></span>
+            <span class="score"><span>Cubs <b>{{ d.us }}</b></span><span>{{ d.foe }} <b>{{ d.them }}</b></span><small>{{ d.at }}</small></span>
+        </a></li>{% endfor %}
+    </ol>
+    <h2>Flying from the foul poles</h2>
+    <div class="poles">{% for p in site.data.numbers %}<section><h3>{{ p.pole }}</h3><ul>{% for f in p.flags %}<li><b>{{ f.n }}</b><span>{{ f.who }}</span></li>{% endfor %}</ul></section>{% endfor %}</div>
+</div>

@@ -1,0 +1,8 @@
+- { name: The park, url: / }
+- { name: Scoreboard, url: /scoreboard/, pin: "-128,92,-470", note: Every game since 1901 }
+- { name: Schedule, url: /schedule/, pin: "-262,26,-262", note: On the ivy }
+- { name: Lineup, url: /lineup/, pin: "-112,14,-34", note: Out on the field }
+- { name: Stats, url: /stats/, pin: "112,14,-34", note: Every player at once }
+- { name: Standings, url: /standings/, pin: "74,160,-470", note: The flags up top }
+- { name: Big days, url: /big-days/, pin: "250,96,-250", note: Since 1907 }
+- { name: About, url: /about/ }

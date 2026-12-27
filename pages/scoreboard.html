@@ -1,0 +1,26 @@
+---
+layout: default
+title: Scoreboard
+description: "Any day of baseball since 1901 on the hand-operated board."
+kind: scoreboard
+js: scoreboard
+permalink: /scoreboard/
+---
+<div class="yard">
+    <div class="skyline" aria-hidden="true"></div>
+    <div class="perch"><div class="pole" id="mast"></div><canvas id="clock" width="260" height="260" role="img" aria-label="Clock on Chicago time"></canvas></div>
+    <section class="big" aria-labelledby="day">
+        <div class="side"><h2>National</h2><table id="nl"></table></div>
+        <div class="mid" id="mid"></div>
+        <div class="side"><h2>American</h2><table id="al"></table></div>
+    </section>
+    <div class="ribbon"><h1 id="day">Scoreboard</h1><p id="where" role="status">Getting the scores</p></div>
+    <form class="dial" id="dial">
+        <button type="button" data-step="-1">Previous game</button>
+        <label>Pick a day <input type="date" id="date" min="1901-04-01"></label>
+        <button type="button" data-step="1">Next game</button>
+        <button type="button" id="latest">Latest</button>
+        <button type="button" id="lucky">Surprise me</button>
+    </form>
+    <canvas class="crowd" id="crowd" width="2400" height="300" aria-hidden="true"></canvas>
+</div>

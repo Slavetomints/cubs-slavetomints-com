@@ -1,0 +1,19 @@
+---
+layout: default
+title: Stats
+description: "Every Cubs hitter and pitcher in one sortable table, for any season."
+kind: stats
+js: stats
+permalink: /stats/
+---
+<div class="book">
+    <h1 id="title">Player stats</h1>
+    <form id="pick">
+        <div class="tabs"><button type="button" data-group="hitting" aria-pressed="true">Hitters</button><button type="button" data-group="pitching" aria-pressed="false">Pitchers</button></div>
+        <label>Season <input type="number" id="year" min="1901" max="2100" inputmode="numeric"></label>
+        <label>Find <input type="search" id="find" placeholder="Player name" autocomplete="off"></label>
+        <label class="tick"><input type="checkbox" id="small" checked> Regulars only</label>
+    </form>
+    <p id="note" role="status">Getting the numbers</p>
+    <div class="sheet"><table id="table"></table></div>
+</div>

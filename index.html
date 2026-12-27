@@ -1,0 +1,21 @@
+---
+layout: default
+kind: home
+js: park
+---
+<section class="walk" id="walk">
+    <div class="stage street" id="stage">
+        <canvas id="park" aria-hidden="true"></canvas>
+        <h1 class="vh">Slavetomints, home of a Chicago Cubs fan</h1>
+        <div class="outside">
+            <button id="go" type="button">Walk in</button>
+            <form id="writer"><label for="write">Change the sign</label><input id="write" maxlength="60" autocomplete="off" placeholder="Type a message"></form>
+        </div>
+        <nav class="pins" aria-label="Around the park">{% for n in site.data.nav %}{% if n.pin %}<a class="pin" data-at="{{ n.pin }}" href="{{ n.url | relative_url }}"><b>{{ n.name }}</b><small>{{ n.note }}</small></a>{% endif %}{% endfor %}</nav>
+        <p class="result" id="result" role="status"></p>
+        <div class="tour"><button type="button" data-spot="gallagher" aria-pressed="false">Gallagher Way</button><button type="button" data-spot="air" aria-pressed="false">From the air</button></div>
+        <button class="back" id="back" type="button">Back to where I was</button>
+        <button class="light" id="light" type="button">Play a night game</button>
+    </div>
+</section>
+<noscript><p class="noscript">The 3D park needs JavaScript. The pages are all in the menu up top.</p></noscript>

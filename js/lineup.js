@@ -1,0 +1,27 @@
+import { $, el, get, CUBS, iso } from './api.js';
+import { drawField } from './draw.js';
+const S = 1500 / 660; drawField($('field').getContext('2d'), S, 330, 430);
+const SPOT = { P: [0, -66], C: [0, 22], '1B': [96, -84], '2B': [56, -156], SS: [-56, -156], '3B': [-96, -84], LF: [-165, -235], CF: [0, -310], RF: [165, -235], DH: [118, 34] };
+const NAMES = { P: 'Pitcher', C: 'Catcher', '1B': 'First base', '2B': 'Second base', SS: 'Shortstop', '3B': 'Third base', LF: 'Left field', CF: 'Center field', RF: 'Right field', DH: 'Designated hitter' };
+const line = (p, g) => p.stats?.find(s => s.group.displayName === g)?.splits?.at(-1)?.stat;
+let yr;
+const jersey = p => { const d = el('div', { className: 'jersey' }); d.innerHTML = '<svg viewBox="0 0 200 180" aria-hidden="true"><defs><pattern id="pin" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f7f5ee"/><rect width="1.3" height="9" fill="#1b3f8f"/></pattern></defs><path d="M66 6Q100 24 134 6L170 22 196 74 164 90 154 70V176H46V70L36 90 4 74 30 22Z" fill="url(#pin)" stroke="#0e3386" stroke-width="3"/><g fill="#0e3386" text-anchor="middle" font-family="Overpass" font-weight="900"><text x="100" y="54" font-size="19" textLength="0"></text><text x="100" y="136" font-size="84"></text></g></svg>'; const [n, no] = d.querySelectorAll('text'); n.removeAttribute('textLength'); n.textContent = (p.useLastName ?? p.lastName ?? '').toUpperCase(); if (n.textContent.length > 9) n.setAttribute('font-size', 150 / n.textContent.length); no.textContent = p.primaryNumber ?? ''; return d; };
+function card(p, pos, btn) {
+  document.querySelectorAll('[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', false)); btn?.setAttribute('aria-pressed', true);
+  const arm = pos === 'P', s = line(p, arm ? 'pitching' : 'hitting'), rows = !s?.gamesPlayed ? [] : arm ? [['ERA', s.era], ['Record', `${s.wins}-${s.losses}`], ['Innings', s.inningsPitched], ['Strikeouts', s.strikeOuts], ['Walks', s.baseOnBalls], ['WHIP', s.whip], ['Saves', s.saves]] : [['Average', s.avg], ['Home runs', s.homeRuns], ['Runs batted in', s.rbi], ['Stolen bases', s.stolenBases], ['On base', s.obp], ['Slugging', s.slg], ['Games', s.gamesPlayed]];
+  const from = [p.birthCity, p.birthStateProvince ?? p.birthCountry].filter(Boolean).join(', ');
+  $('card').replaceChildren(jersey(p), el('h2', {}, p.fullName), el('p', {}, [NAMES[pos], p.batSide && `bats ${p.batSide.description.toLowerCase()}`, p.pitchHand && `throws ${p.pitchHand.description.toLowerCase()}`].filter(Boolean).join(', ') + '.'), el('p', {}, [`Age ${p.currentAge}`, from && `from ${from}`].filter(Boolean).join(', ') + '.'), rows.length ? el('dl', {}, rows.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, String(v ?? ''))))) : el('p', {}, `No ${arm ? 'pitching' : 'hitting'} numbers for ${yr} yet.`), rows.length ? el('p', { className: 'fine' }, `${yr} season. `, el('a', { href: `/stats/?group=${arm ? 'pitching' : 'hitting'}` }, 'Compare everyone')) : '');
+  if (innerWidth < 900 && btn) $('card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+async function start() {
+  const load = y => get(`/teams/${CUBS}/roster/depthChart?hydrate=person(stats(group=[hitting,pitching],type=season,season=${y}))`); yr = +iso().slice(0, 4); let r = (await load(yr)).roster ?? [];
+  if (!r.some(x => line(x.person, 'hitting')?.gamesPlayed)) r = (await load(--yr)).roster ?? [];
+  const used = new Set(), by = {}; r.forEach(x => (by[x.position.abbreviation] ??= []).push(x.person)); const arms = [...(by.P ?? []), ...(by.SP ?? [])], ip = p => +(line(p, 'pitching')?.inningsPitched ?? 0); by.P = arms.sort((a, b) => ip(b) - ip(a));
+  const pa = p => line(p, 'hitting')?.plateAppearances ?? 0, take = pos => { const l = [...(by[pos] ?? [])].sort((a, b) => pos === 'P' ? 0 : pa(b) - pa(a)), p = l.find(p => !used.has(p.id) && p.primaryPosition?.abbreviation === pos) ?? l.find(p => !used.has(p.id)); if (p) used.add(p.id); return p; }, out = {};
+  for (const pos of ['P', 'C', 'SS', 'CF', '2B', '3B', '1B', 'LF', 'RF', 'DH']) out[pos] = take(pos);
+  $('spots').replaceChildren(...Object.entries(SPOT).filter(([k]) => out[k]).map(([k, [x, z]]) => { const p = out[k], b = el('button', { type: 'button' }, el('i', {}, p.primaryNumber ?? ''), el('span', {}, p.useLastName ?? p.lastName)); b.setAttribute('aria-pressed', false); b.setAttribute('aria-label', `${p.fullName}, ${NAMES[k]}`); b.onclick = () => card(p, k, b); const li = el('li', {}, b); li.style.left = (x + 330) / 660 * 100 + '%'; li.style.top = (z + 430) / (1240 / S) * 100 + '%'; return li; }));
+  const groups = [['Pitchers', p => p.primaryPosition?.abbreviation === 'P', 'P'], ['Bench', p => p.primaryPosition?.abbreviation !== 'P', 'x']], seen = new Set(used), people = r.map(x => x.person).filter(p => !seen.has(p.id) && seen.add(p.id));
+  $('rest').replaceChildren(...groups.map(([t, f, k]) => el('div', {}, el('h2', {}, t), el('ul', {}, people.filter(f).map(p => { const b = el('button', { type: 'button' }, el('i', {}, p.primaryNumber ?? ''), p.fullName); b.setAttribute('aria-pressed', false); b.onclick = () => card(p, k, b); return el('li', {}, b); })))));
+  const star = [...document.querySelectorAll('#spots button')].find(b => /Center field/.test(b.ariaLabel)); star && card(out.CF, 'CF'); star?.setAttribute('aria-pressed', true);
+}
+start().catch(e => { console.error(e); $('card').append(el('p', {}, 'Could not load the roster. Reload to try again.')); });
